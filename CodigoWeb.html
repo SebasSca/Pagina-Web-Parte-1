@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería de Arte</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <h1 class="text-center mb-4"> Galería de Arte - Gestión de Obras</h1>
+        
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <h4 class="card-title">Añadir / Sobrescribir Obra (POST/PUT)</h4>
+                        <form id="form-obra">
+                            <input type="hidden" id="obra-id">
+                            <div class="mb-3">
+                                <label class="form-label">Título</label>
+                                <input type="text" class="form-control" id="titulo" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Autor</label>
+                                <input type="text" class="form-control" id="autor" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Precio (€)</label>
+                                <input type="number" class="form-control" id="precio" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Guardar Obra</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card shadow-sm border-warning">
+                    <div class="card-body">
+                        <h4 class="card-title">Actualizar Precio Rápido (PATCH)</h4>
+                        <form id="form-patch">
+                            <div class="mb-3">
+                                <label class="form-label">ID de la Obra</label>
+                                <input type="text" class="form-control" id="patch-id" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Nuevo Precio (€)</label>
+                                <input type="number" class="form-control" id="patch-precio" required>
+                            </div>
+                            <button type="submit" class="btn btn-warning w-100">Aplicar Patch</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h4 class="card-title">Obras Disponibles</h4>
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-obras">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
